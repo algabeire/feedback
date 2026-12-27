@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project architecture
+- Use React with TanStack Start file-based routing; this is the supported web app stack.
+- Keep feedback writes and owner notifications in server functions, with private Lovable Cloud storage, so visitors cannot read submissions or access credentials.
+- Preserve original article content as plain text rather than imported HTML, avoiding unsafe markup from the source repository.

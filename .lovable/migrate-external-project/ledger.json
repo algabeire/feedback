@@ -1,0 +1,61 @@
+{
+  "source": "https://github.com/algabeire/index",
+  "capabilities": [
+    {
+      "capability": "React website",
+      "source": "index/index.html",
+      "outcome": "migrate",
+      "status": "verified",
+      "next_action": null
+    },
+    {
+      "capability": "Three YouTube videos",
+      "source": "original iframe URLs",
+      "outcome": "preserve",
+      "status": "embed controls verified",
+      "next_action": "Playback availability depends on YouTube; full playback not verified"
+    },
+    {
+      "capability": "Image galleries",
+      "source": "template images",
+      "outcome": "remove as requested",
+      "status": "accepted",
+      "next_action": null
+    },
+    {
+      "capability": "Personal account",
+      "source": "original article",
+      "outcome": "preserve",
+      "status": "verified",
+      "next_action": null
+    },
+    {
+      "capability": "Feedback form",
+      "source": "form without action",
+      "outcome": "recreate with stored submissions and owner notification",
+      "status": "verified",
+      "next_action": null
+    },
+    {
+      "capability": "Contact details",
+      "source": "template email phone address",
+      "outcome": "Kept exactly as requested by user",
+      "status": "accepted",
+      "next_action": null
+    },
+    {
+      "capability": "Database and auth",
+      "source": "none detected in static source",
+      "outcome": "no existing data to migrate",
+      "status": "not applicable",
+      "next_action": null
+    },
+    {
+      "capability": "Publishing",
+      "source": "GitHub Pages",
+      "outcome": "preview here; original repository unchanged",
+      "status": "pending",
+      "next_action": "User publishes when ready"
+    }
+  ]
+}
