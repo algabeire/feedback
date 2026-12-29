@@ -41,6 +41,38 @@ function VideoCard({ video, compact = false }: { video: typeof videos[number]; c
   </article>;
 }
 
+function formatInlineText(text: string) {
+  const parts = text.split(/(\*\*[^*]+\*\*|\*[^*]+\*)/g);
+  return parts.map((part, index) => {
+    if (part.startsWith('**') && part.endsWith('**')) return <strong key={index}>{part.slice(2, -2)}</strong>;
+    if (part.startsWith('*') && part.endsWith('*')) return <em key={index}>{part.slice(1, -1)}</em>;
+    return part;
+  });
+}
+
+function ArticleBlock({ block }: { block: typeof originalArticle[number] }) {
+  if (block.type === 'toc') return <li className="article-toc-item"><a href={block.href}>{formatInlineText(block.text)}</a></li>;
+  if (block.type === 'heading') return <h3 id={block.id} className="original-subheading">{formatInlineText(block.text)}</h3>;
+  if (block.type === 'subheading') return <h3 id={block.id} className="article-section-heading">{formatInlineText(block.text)}</h3>;
+  if (block.type === 'list') return <li>{formatInlineText(block.text)}</li>;
+  return <p>{formatInlineText(block.text)}</p>;
+}
+
+function ArticleContent({ blocks }: { blocks: typeof originalArticle }) {
+  const elements = [];
+  for (let i = 0; i < blocks.length; i++) {
+    if (blocks[i].type === 'list' || blocks[i].type === 'toc') {
+      const items = [];
+      while (i < blocks.length && (blocks[i].type === 'list' || blocks[i].type === 'toc')) items.push(<ArticleBlock key={i} block={blocks[i++]} />);
+      i--;
+      elements.push(<ul key={`list-${i}`}>{items}</ul>);
+    } else {
+      elements.push(<ArticleBlock key={i} block={blocks[i]} />);
+    }
+  }
+  return <>{elements}</>;
+}
+
 function Index() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [expanded, setExpanded] = useState(false);
@@ -81,9 +113,8 @@ function Index() {
       </section>
       <section className="story-section" id="story">
         <div className="section-side"><div className="eyebrow">01 / PERSONAL REFLECTIONS</div><h2>Behind<br />the story.</h2><p>Experiences, observations,<br />and lessons along the way.</p><span className="side-line" /></div>
-        <div className="story-content"><span className="article-tag">A PERSONAL ACCOUNT</span><h2>The Magic of the West</h2><p className="story-subtitle">My Experience Dealing with Foreign People Who Practice Sorcery</p><div className="story-divider" /><h3>A Lesson I Learned in 2010</h3>
-          <div className="original-text">{originalArticle.slice(4, 8).map((paragraph, i) => <p key={i}>{paragraph}</p>)}</div>
-          {expanded && <div className="original-text expanded-story"><h3 className="original-subheading">{originalArticle[1]}</h3>{originalArticle.slice(8).map((paragraph, i) => <p key={i}>{paragraph}</p>)}</div>}
+        <div className="story-content"><span className="article-tag">A PERSONAL ACCOUNT</span><h2>The Magic of the West</h2><div className="story-divider" />
+          <div className="original-text"><ArticleContent blocks={expanded ? originalArticle : originalArticle.slice(0, 5)} /></div>
           <button className="text-button" aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>{expanded ? 'Show less' : 'Read the full story'}<ChevronDown size={16} className={expanded ? 'rotated' : ''} /></button>
         </div>
       </section>
