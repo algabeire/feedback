@@ -99,8 +99,8 @@ function Index() {
       <section className="intro-section" id="top">
         <div className="intro-copy">
           <div className="eyebrow"><span className="small-rule" /> WATCH. READ. REFLECT.</div>
-          <h1 lang="so">Calaamadaha<br />Sixirka Iyo<br /><span>Sixiroolaha.</span></h1>
-          <p className="intro-description" lang="so">Halkan ka daawo casharo faahfaahinaya calaamadaha lagu garto sixirka iyo sixiroolaha.</p>
+          <h1>Sign and <span>Symptoms</span><br />of Magic and<br />Magician.</h1>
+          <p className="intro-description">Learn to recognize the signs and symptoms associated with magic and magicians.</p>
           <a className="primary-link" href="#videos"><Play size={15} fill="currentColor" /> Explore the videos <ArrowUpRight size={17} /></a>
           <a href="#story" className="intro-scroll"><span className="scroll-icon"><ArrowDown size={19} /></span><span>A personal story.<br /><strong>A space for reflection.</strong></span></a>
           <div className="intro-decoration" aria-hidden="true"><span /><span /><span /></div>
@@ -112,13 +112,13 @@ function Index() {
         </div>
       </section>
       <section className="story-section" id="story">
-        <div className="section-side"><div className="eyebrow">01 / PERSONAL REFLECTIONS</div><h2>Behind<br />the story.</h2><p>Experiences, observations,<br />and lessons along the way.</p><span className="side-line" /></div>
+        <div className="section-side"><div className="eyebrow">01 / PERSONAL REFLECTIONS</div><h2>Behind <br />the story.</h2><p>Experiences, observations,<br />and lessons along the way.</p><span className="side-line" /></div>
         <div className="story-content"><span className="article-tag">A PERSONAL ACCOUNT</span><h2>The Magic of the West</h2><div className="story-divider" />
           <div className="original-text"><ArticleContent blocks={expanded ? originalArticle : originalArticle.slice(0, 5)} /></div>
           <button className="text-button" aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>{expanded ? 'Show less' : 'Read the full story'}<ChevronDown size={16} className={expanded ? 'rotated' : ''} /></button>
         </div>
       </section>
-      <section className="more-section" id="more-videos"><div className="section-side"><div className="eyebrow">02 / CONTINUE WATCHING</div><h2>One more<br />perspective.</h2><p>The third video from<br />the original collection.</p></div><div className="more-video-content">{videos.slice(2).map(video => <VideoCard key={video.id} video={video} compact />)}</div></section>
+      <section className="more-section" id="more-videos"><div className="section-side"><div className="eyebrow">02 / CONTINUE WATCHING</div><h2>One more <br />perspective.</h2><p>The third video from<br />the original collection.</p></div><div className="more-video-content">{videos.slice(2).map(video => <VideoCard key={video.id} video={video} compact />)}</div></section>
       <section className="contact-section" id="contact">
         <div className="contact-details"><div className="eyebrow">03 / LET’S CONNECT</div><h2>Your thoughts<br />are welcome.</h2><p>Have a question or feedback?<br />Leave a message using the form.</p>
           <div className="contact-items"><div className="contact-item"><Mail size={18} /><div><h3>Email</h3><span>information@untitled.ext</span></div></div><div className="contact-item"><Phone size={18} /><div><h3>Phone</h3><span>(000) 000-0000</span></div></div><div className="contact-item"><MapPin size={18} /><div><h3>Address</h3><span>1234 Somewhere Road<br />Nashville, TN 00000</span></div></div></div>
