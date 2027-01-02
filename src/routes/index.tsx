@@ -22,6 +22,7 @@ const videos = [
   { id: 'OAPaNOwOBy4', title: 'Sign & Symptoms of Magic', subtitle: 'Jinn possession & the evil eye', label: 'LESSON 01' },
   { id: '970hdVVcrCk', title: 'How to Identify a Magician', subtitle: 'Understanding the signs', label: 'LESSON 02' },
   { id: 'ofcp4UOOXl4', title: 'Watch the third video', subtitle: 'Continue watching', label: 'LESSON 03' },
+  { id: 'y8GtNHX0_ys', title: 'Sura Baqara Quran Reciter Ali Jabir', subtitle: 'Featured video', label: 'LESSON 04' },
 ];
 
 function VideoCard({ video, compact = false }: { video: typeof videos[number]; compact?: boolean }) {
@@ -106,7 +107,7 @@ function Index() {
           <div className="intro-decoration" aria-hidden="true"><span /><span /><span /></div>
         </div>
         <div className="intro-videos" id="videos">
-          <div className="section-topline"><span className="eyebrow">THE VIDEO COLLECTION</span><span className="collection-count">01 — 03</span></div>
+          <div className="section-topline"><span className="eyebrow">THE VIDEO COLLECTION</span><span className="collection-count">01 — 04</span></div>
           {videos.slice(0, 2).map(video => <VideoCard key={video.id} video={video} />)}
           <a href="#more-videos" className="all-videos-link">Continue watching <ArrowDown size={15} /></a>
         </div>
