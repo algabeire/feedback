@@ -22,7 +22,7 @@ const videos = [
   { id: 'OAPaNOwOBy4', title: 'Sign & Symptoms of Magic', subtitle: 'Jinn possession & the evil eye', label: 'LESSON 01' },
   { id: '970hdVVcrCk', title: 'How to Identify a Magician', subtitle: 'Understanding the signs', label: 'LESSON 02' },
   { id: 'ofcp4UOOXl4', title: 'Watch the third video', subtitle: 'Continue watching', label: 'LESSON 03' },
-  { id: 'y8GtNHX0_ys', title: 'Sura Baqara Quran Reciter Ali Jabir', subtitle: 'Featured video', label: 'LESSON 04' },
+  { id: 'y8GtNHX0_ys', title: 'Sura Baqara Quran Reciter Ali Jabir', subtitle: 'Featured video', label: '' },
 ];
 
 function VideoCard({ video, compact = false }: { video: typeof videos[number]; compact?: boolean }) {
@@ -31,13 +31,13 @@ function VideoCard({ video, compact = false }: { video: typeof videos[number]; c
     <div className="video-screen">
       {playing ? <iframe src={`https://www.youtube.com/embed/${video.id}?autoplay=1`} title={video.title} allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen /> :
         <button className="video-cover" onClick={() => setPlaying(true)} aria-label={`Play ${video.title}`}>
-          <span className="video-cover-label">{video.label}</span>
+          {video.label && <span className="video-cover-label">{video.label}</span>}
           <span className="play-circle"><Play size={22} fill="currentColor" /></span>
           <span className="cover-caption">{video.title}</span>
           <span className="video-provider">YouTube <ArrowUpRight size={13} /></span>
         </button>}
     </div>
-    <div className="video-caption"><div><h3>{video.title}</h3><p>{video.subtitle}</p></div><span className="lesson-number">{video.label.replace('LESSON ', '')}</span></div>
+    <div className="video-caption"><div><h3>{video.title}</h3><p>{video.subtitle}</p></div>{video.label && <span className="lesson-number">{video.label.replace('LESSON ', '')}</span>}</div>
     {playing && <a className="youtube-link" href={`https://www.youtube.com/watch?v=${video.id}`} target="_blank" rel="noreferrer">Open on YouTube <ArrowUpRight size={13} /></a>}
   </article>;
 }
